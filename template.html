@@ -16,6 +16,7 @@
   --serif:"Cormorant Garamond",Georgia,serif; --jp:"Shippori Mincho",serif; --sans:Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
 a{color:inherit}
@@ -75,6 +76,21 @@ dialog::backdrop{background:rgba(20,18,16,.55)}
 .about ul{padding-left:18px;margin:0}
 footer{text-align:center;padding:40px 24px 60px;color:var(--ink2);font-size:13px}
 footer .brand{font-family:var(--serif);font-size:22px;color:var(--ink);letter-spacing:.08em}
+.top{display:flex;align-items:center;gap:10px;padding:10px max(2.5vw,12px);border-bottom:1px solid var(--line)}
+.seal{width:34px;height:34px;background:#b7282e;color:#fff7ea;display:grid;place-items:center;font:600 18px "Shippori Mincho",serif;border-radius:4px;flex:none}
+.brand{display:flex;flex-direction:column;gap:3px;min-width:0}
+.brand b{font:500 22px var(--serif);letter-spacing:.08em;line-height:1}
+.by{font-size:12px;color:var(--ink2);line-height:1;white-space:nowrap;text-decoration:none}
+.by:hover{text-decoration:underline}
+.top .acts{margin-left:auto;display:flex;gap:6px}
+.tbtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fffdf8;font:500 14px var(--sans);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.tbtn:hover{border-color:var(--ink2)}
+.links{display:grid;gap:6px;margin-top:12px}
+.links a{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);text-decoration:none;font-size:13.5px;background:#fffdf8}
+.links a:hover{border-color:var(--ink)}
+.links svg{flex:none}
+@media(max-width:520px){.top .hide-m{display:none}}
+@media(max-width:420px){.tbtn{padding:0 11px}.top .hide-s{display:none}}
 /* tabs */
 .tabs{max-width:1200px;margin:22px auto 0;padding:0 24px;display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
 .tab{font:17px var(--serif);background:none;border:none;border-bottom:2px solid transparent;padding:10px 16px 9px;cursor:pointer;color:var(--ink2);white-space:nowrap}
@@ -158,6 +174,14 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="seal" aria-hidden="true">色</div><div class="brand"><b>IRO</b><a class="by" href="https://www.youtube.com/@mono_Japan" target="_blank" rel="noopener">by mono Japan</a></div>
+  <div class="acts">
+    <a class="tbtn film-link" href="" target="_blank" rel="noopener" aria-label="Watch the mono Japan film on Japanese colors" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="#b7282e" d="M10 9v6l5-3z"/></svg><span class="hide-m">Watch the film</span></a>
+    <a class="tbtn" href="https://ko-fi.com/monojapan" target="_blank" rel="noopener" aria-label="Support mono Japan on Ko-fi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V7z"/><path fill="#ff5e5b" d="M10 9.2c.9-1.2 2.9-.6 2.6 1-.2 1.1-1.6 2-2.6 2.6-1-.6-2.4-1.5-2.6-2.6-.3-1.6 1.7-2.2 2.6-1z"/></svg><span class="hide-s">Support</span></a>
+    <a class="tbtn" href="https://www.youtube.com/@mono_Japan" target="_blank" rel="noopener" aria-label="mono Japan on YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#e62117" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span class="hide-m">YouTube</span></a>
+  </div>
+</header>
 <header class="hero">
   <div>
     <h1>IRO</h1>
@@ -256,6 +280,12 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
       <p>Traditional colors were never fixed to exact values. Dyes vary by batch, fade with time, and reference books disagree. The swatches here are approximations for screens — a guide, not a standard.</p>
     </div>
     <div>
+      <h3>About this project</h3>
+      <p>IRO is free, made by one person behind <i>mono Japan</i>, a documentary channel on Japanese culture, aesthetics and philosophy.</p>
+      <div class="links"><a class="film-link" href="" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#e62117" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span>Watch our film on Japanese colors</span></a><a href="https://ko-fi.com/monojapan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V7z"/><path fill="#ff5e5b" d="M10 9.2c.9-1.2 2.9-.6 2.6 1-.2 1.1-1.6 2-2.6 2.6-1-.6-2.4-1.5-2.6-2.6-.3-1.6 1.7-2.2 2.6-1z"/></svg><span>Support mono Japan on Ko-fi</span></a></div>
+      <p class="note">Also from mono Japan: <a href="https://elkinostudio.github.io/kamon-maker/" target="_blank" rel="noopener">Kamon Maker</a> — design your own family crest.</p>
+    </div>
+    <div>
       <h3>Key historical sources</h3>
       <ul id="srcs"></ul>
     </div>
@@ -280,12 +310,15 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
     <div id="dconf"></div>
     <div class="lbl">Source</div>
     <div class="src" id="ds"></div>
+    <div class="links"><a class="film-link" href="" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#e62117" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span>Watch our film on Japanese colors</span></a><a href="https://ko-fi.com/monojapan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V7z"/><path fill="#ff5e5b" d="M10 9.2c.9-1.2 2.9-.6 2.6 1-.2 1.1-1.6 2-2.6 2.6-1-.6-2.4-1.5-2.6-2.6-.3-1.6 1.7-2.2 2.6-1z"/></svg><span>Support mono Japan on Ko-fi</span></a></div>
     <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
   </div>
 </div></dialog>
 
 <script>
 const D = /*__DATA__*/null;
+const FILM_URL = "__FILM__"; // mono Japan film on colors (empty = hidden)
+function setFilm(){document.querySelectorAll(".film-link").forEach(a=>{if(FILM_URL&&!FILM_URL.startsWith("__")){a.href=FILM_URL;a.hidden=false}})}
 const C = D.colors, $ = s => document.querySelector(s);
 const USES = D.uses, FAM = D.families;
 const state = {q:"", fam:null, use:null};
@@ -529,7 +562,7 @@ function endQ(){
   const t=TITLES.find(([n])=>Q.score>=n)[1];
   Q.items.length&&($("#qcard").innerHTML=`<div class="qprog">Your result</div><div class="qscore">${Q.score}<span style="font-size:28px;color:var(--ink2)"> / 10</span></div><div class="qclue">${t}</div>
   <div class="pal">${Q.items.map(it=>`<button data-open="${it.c.kanji}" title="${it.c.romaji}" style="background:${it.c.hex}"></button>`).join("")}</div>
-  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="qshare">Share my score</button><button class="btn ghost" id="qagain">Play again</button></div><div class="qfb" id="qfb"></div>`);
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="qshare">Share my score</button><button class="btn ghost" id="qagain">Play again</button></div><div class="qfb" id="qfb"></div><div class="links"><a class="film-link" href="" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#e62117" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span>Watch our film on Japanese colors</span></a><a href="https://ko-fi.com/monojapan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V7z"/><path fill="#ff5e5b" d="M10 9.2c.9-1.2 2.9-.6 2.6 1-.2 1.1-1.6 2-2.6 2.6-1-.6-2.4-1.5-2.6-2.6-.3-1.6 1.7-2.2 2.6-1z"/></svg><span>Support mono Japan on Ko-fi</span></a></div>`); setFilm();
 }
 function shareQ(){
   const t=`I scored ${Q.score}/10 on the IRO quiz — "${TITLES.find(([n])=>Q.score>=n)[1]}". How well do you know Japan's traditional colors?`;
@@ -538,6 +571,7 @@ function shareQ(){
   else navigator.clipboard?.writeText(t+" "+url).then(()=>$("#qfb").textContent="Copied to clipboard.");
 }
 
+setFilm();
 render();
 const h0=location.hash.slice(1);
 if(TABS.includes(h0)) setTab(h0,false); else { setTab("colors",false); if(h0){const i=shown.findIndex(c=>slug(c)===h0); if(i>=0) open(i)} }

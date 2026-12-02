@@ -73,7 +73,7 @@ c("緋色", "Hi-iro", "#d3381c", "red", "Scarlet",
   "E", "YORO"),
 c("朱色", "Shu-iro", "#eb6101", "red", "Vermilion",
   ["pigment", "architecture", "crafts"],
-  "Originally the pigment cinnabar (mercury sulphide), long prized in China and Japan. Vermilion is the color associated with shrine gates and lacquerware. Many vermilion-looking structures were actually painted with other red pigments such as red lead.",
+  "Originally the pigment cinnabar (mercury sulfide), long prized in China and Japan. Vermilion is the color associated with shrine gates and lacquerware. Many vermilion-looking structures were actually painted with other red pigments such as red lead.",
   "E", "GEN"),
 c("丹色", "Ni-iro", "#e45e32", "red", "Red earth",
   ["pigment", "architecture"],
@@ -634,3 +634,6 @@ USES = {
     "crafts": "Crafts", "painting": "Painting", "cosmetics": "Cosmetics",
     "nature": "Nature", "food": "Food",
 }
+
+# mono Japan film on Japanese colors (YouTube URL). Leave empty to hide the links.
+FILM_URL = ""

@@ -3,7 +3,7 @@
 Usage: python3 build.py
 """
 import json, re, sys, pathlib
-from data import COLORS, SOURCES, FAMILIES, USES, KASANE
+from data import COLORS, SOURCES, FAMILIES, USES, KASANE, FILM_URL
 
 ROOT = pathlib.Path(__file__).parent
 fams = {k for k, _ in FAMILIES}
@@ -51,6 +51,6 @@ payload = json.dumps({"colors": data, "sources": SOURCES, "families": FAMILIES, 
                      ensure_ascii=False, separators=(",", ":"))
 tpl = (ROOT / "template.html").read_text(encoding="utf-8")
 out = ROOT / "docs"; out.mkdir(exist_ok=True)
-(out / "index.html").write_text(tpl.replace("/*__DATA__*/null", payload).replace("__COUNT__", str(len(data))), encoding="utf-8")
+(out / "index.html").write_text(tpl.replace("/*__DATA__*/null", payload).replace("__COUNT__", str(len(data))).replace("__FILM__", FILM_URL), encoding="utf-8")
 (out / "colors.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 print("built docs/index.html")
