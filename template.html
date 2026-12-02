@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRO — The Traditional Colors of Japan | mono Japan</title>
+<meta name="description" content="__COUNT__ traditional Japanese colors: their kanji names, meanings, dyes and pigments, and the stories behind them.">
+<meta property="og:title" content="IRO — The Traditional Colors of Japan">
+<meta property="og:description" content="__COUNT__ traditional Japanese colors and the stories behind their names.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efe6; --paper2:#ebe5d8; --ink:#1f1c1a; --ink2:#5d5750; --line:#d6cfc1;
+  --serif:"Cormorant Garamond",Georgia,serif; --jp:"Shippori Mincho",serif; --sans:Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6}
+a{color:inherit}
+header.hero{padding:72px 24px 40px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,10vw,120px);letter-spacing:.12em;margin:0;line-height:1}
+.hero .sub{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);font-style:italic;color:var(--ink2);margin:12px 0 0}
+.hero .lead{max-width:560px;color:var(--ink2);margin:18px 0 0}
+.hero .vert{font-family:var(--jp);writing-mode:vertical-rl;font-size:clamp(28px,4vw,44px);letter-spacing:.3em;color:var(--ink2)}
+.strip{display:flex;height:10px;max-width:1200px;margin:0 auto 0;padding:0 24px}
+.strip span{flex:1}
+.controls{position:sticky;top:0;z-index:5;background:rgba(243,239,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.controls .in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.search{flex:1 1 220px;min-width:180px;font:inherit;padding:9px 14px;border:1px solid var(--line);background:#fffdf8;border-radius:999px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:12px/1 var(--sans);letter-spacing:.04em;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.meta{max-width:1200px;margin:0 auto;padding:16px 24px 0;color:var(--ink2);font-size:13px;display:flex;justify-content:space-between;gap:12px}
+.linkbtn{background:none;border:none;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer;padding:0}
+main{max-width:1200px;margin:0 auto;padding:16px 24px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 18px}
+.card{cursor:pointer;background:none;border:none;padding:0;text-align:left;font:inherit;color:inherit}
+.card .sw{aspect-ratio:4/5;border-radius:3px;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transition:transform .25s ease}
+.card:hover .sw,.card:focus-visible .sw{transform:translateY(-4px)}
+.card .sw b{position:absolute;right:10px;top:12px;font-family:var(--jp);font-weight:400;writing-mode:vertical-rl;font-size:22px;letter-spacing:.12em}
+.card .no{position:absolute;left:10px;bottom:8px;font:11px var(--sans);opacity:.7}
+.card .nm{font-family:var(--serif);font-size:20px;margin-top:8px;line-height:1.2}
+.card .mn{font-size:12.5px;color:var(--ink2)}
+.empty{padding:60px 0;text-align:center;color:var(--ink2)}
+/* detail */
+dialog{border:none;padding:0;max-width:980px;width:calc(100% - 32px);background:var(--paper);color:var(--ink);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,18,16,.55)}
+.dl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:520px}
+.dl .big{position:relative;padding:28px}
+.dl .big .k{font-family:var(--jp);writing-mode:vertical-rl;font-size:clamp(44px,7vw,76px);letter-spacing:.15em;position:absolute;right:28px;top:28px;line-height:1.1}
+.dl .big .codes{position:absolute;left:28px;bottom:24px;font-size:12.5px;line-height:1.9}
+.copy{background:rgba(255,255,255,.18);border:1px solid currentColor;color:inherit;font:12px var(--sans);padding:3px 9px;border-radius:999px;cursor:pointer;margin-left:6px}
+.dl .txt{padding:36px 36px 30px;overflow:auto;max-height:86vh}
+.dl h2{font-family:var(--serif);font-weight:400;font-size:44px;margin:0;line-height:1.05}
+.dl .mean{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink2);margin:4px 0 18px}
+.dl .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:22px 0 6px}
+.dl p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fffdf8;cursor:pointer}
+.badge{display:inline-block;font-size:11.5px;letter-spacing:.05em;padding:3px 10px;border-radius:999px}
+.badge.E{background:#e3eadf;color:#2f4a2c}.badge.T{background:#f1e5cf;color:#6b4a14}
+.src{font-size:13px;color:var(--ink2)}
+.nav{display:flex;justify-content:space-between;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.nav button,.close{background:none;border:none;font:14px var(--serif);cursor:pointer;color:var(--ink)}
+.close{position:absolute;right:14px;top:10px;font-size:26px;line-height:1;color:var(--ink2)}
+.txt{position:relative}
+/* about */
+.about{border-top:1px solid var(--line);margin-top:64px;padding-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.about h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 8px}
+.about p,.about li{color:var(--ink2);font-size:14px}
+.about ul{padding-left:18px;margin:0}
+footer{text-align:center;padding:40px 24px 60px;color:var(--ink2);font-size:13px}
+footer .brand{font-family:var(--serif);font-size:22px;color:var(--ink);letter-spacing:.08em}
+@media (max-width:720px){
+  header.hero{grid-template-columns:1fr;padding-top:48px}
+  .hero .vert{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px 12px}
+  .card .nm{font-size:17px}
+  .dl{grid-template-columns:1fr;min-height:0}
+  .dl .big{min-height:240px}
+  .dl .txt{padding:26px 22px;max-height:none}
+  .dl h2{font-size:36px}
+  dialog{max-height:92vh;overflow:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <h1>IRO</h1>
+    <p class="sub">The Traditional Colors of Japan</p>
+    <p class="lead">__COUNT__ colors and the names Japan gave them — the plants, minerals and moments behind each one, from imperial court robes to kabuki fashion.</p>
+  </div>
+  <div class="vert" aria-hidden="true">日本の伝統色</div>
+</header>
+<div class="strip" id="strip" aria-hidden="true"></div>
+
+<div class="controls"><div class="in">
+  <input class="search" id="q" type="search" placeholder="Search: suō, indigo, 藍, kabuki…" aria-label="Search colors">
+  <div class="chips" id="fam" role="group" aria-label="Color family"></div>
+  <div class="chips" id="use" role="group" aria-label="Where it was used"></div>
+</div></div>
+<div class="meta"><span id="count"></span><span><button class="linkbtn" id="rand">Random color</button> · <a href="#about">About the data</a></span></div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>No colors match. Try another word.</div>
+
+  <section class="about" id="about">
+    <div>
+      <h3>Reading a color</h3>
+      <p>Each entry shows the name in kanji, its reading, what the name means, where the color was used, and how the name came about. Many names come straight from the plants, minerals or animals they resemble — or from the material used to make them.</p>
+    </div>
+    <div>
+      <h3>How sure is this?</h3>
+      <p><span class="badge E">Documented</span> The color or the fact is recorded in historical sources such as the Engishiki or the Yōrō Code, or is standard reference knowledge.</p>
+      <p style="margin-top:8px"><span class="badge T">Traditional account</span> A popular explanation that is widely repeated but not firmly documented. We present these as stories, not facts.</p>
+    </div>
+    <div>
+      <h3>About the swatches</h3>
+      <p>Traditional colors were never fixed to exact values. Dyes vary by batch, fade with time, and reference books disagree. The swatches here are approximations for screens — a guide, not a standard.</p>
+    </div>
+    <div>
+      <h3>Key historical sources</h3>
+      <ul id="srcs"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="brand">mono Japan</div>
+  <div>A project by elkino studio · Corrections welcome</div>
+</footer>
+
+<dialog id="dlg" aria-label="Color details"><div class="dl">
+  <div class="big" id="big"><div class="k" id="dk"></div><div class="codes" id="dc"></div></div>
+  <div class="txt">
+    <button class="close" id="x" aria-label="Close">×</button>
+    <h2 id="dn"></h2>
+    <div class="mean" id="dm"></div>
+    <p id="do"></p>
+    <div class="lbl">Where it was used</div>
+    <div class="tags" id="du"></div>
+    <div class="lbl">Reliability</div>
+    <div id="dconf"></div>
+    <div class="lbl">Source</div>
+    <div class="src" id="ds"></div>
+    <div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </div>
+</div></dialog>
+
+<script>
+const D = /*__DATA__*/null;
+const C = D.colors, $ = s => document.querySelector(s);
+const USES = D.uses, FAM = D.families;
+const state = {q:"", fam:null, use:null};
+let shown = [], cur = -1;
+
+function rgb(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
+function ink(h){const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+  return (0.2126*r+0.7152*g+0.0722*b) > 0.4 ? "#1f1c1a" : "#f8f5ee"}
+const slug = c => c.romaji.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+// strip + sources
+$("#strip").innerHTML = C.filter((_,i)=>i%3===0).map(c=>`<span style="background:${c.hex}"></span>`).join("");
+$("#srcs").innerHTML = Object.entries(D.sources).filter(([k])=>k!=="GEN").map(([,v])=>`<li>${v}</li>`).join("");
+
+// chips
+function famRep(k){const list=C.filter(c=>c.family===k);return list[Math.floor(list.length/2)]?.hex||"#ccc"}
+$("#fam").innerHTML = FAM.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="false"><span class="dot" style="background:${famRep(k)}"></span>${l}</button>`).join("");
+$("#use").innerHTML = Object.entries(USES).map(([k,l])=>`<button class="chip" data-u="${k}" aria-pressed="false">${l}</button>`).join("");
+$("#fam").onclick = e => {const b=e.target.closest("button"); if(!b) return; state.fam = state.fam===b.dataset.f?null:b.dataset.f; render()};
+$("#use").onclick = e => {const b=e.target.closest("button"); if(!b) return; state.use = state.use===b.dataset.u?null:b.dataset.u; render()};
+$("#q").oninput = e => {state.q = norm(e.target.value.trim()); render()};
+
+function render(){
+  document.querySelectorAll("#fam .chip").forEach(b=>b.setAttribute("aria-pressed", b.dataset.f===state.fam));
+  document.querySelectorAll("#use .chip").forEach(b=>b.setAttribute("aria-pressed", b.dataset.u===state.use));
+  shown = C.filter(c => (!state.fam || c.family===state.fam) && (!state.use || c.uses.includes(state.use)) &&
+    (!state.q || norm([c.kanji,c.romaji,c.meaning,c.origin,c.uses.map(u=>USES[u]).join(" ")].join(" ")).includes(state.q)));
+  $("#grid").innerHTML = shown.map((c,i)=>`<button class="card" data-i="${i}" aria-label="${c.romaji}, ${c.meaning}">
+    <div class="sw" style="background:${c.hex};color:${ink(c.hex)}"><b>${c.kanji}</b><span class="no">${String(c.no).padStart(3,"0")}</span></div>
+    <div class="nm">${c.romaji}</div><div class="mn">${c.meaning}</div></button>`).join("");
+  $("#empty").hidden = shown.length>0;
+  $("#count").textContent = `${shown.length} of ${C.length} colors`;
+}
+$("#grid").onclick = e => {const b=e.target.closest(".card"); if(b) open(+b.dataset.i)};
+
+function open(i){
+  if(!shown.length) return;
+  cur = (i+shown.length)%shown.length; const c = shown[cur], t = ink(c.hex), [r,g,b] = rgb(c.hex);
+  $("#big").style.background = c.hex; $("#big").style.color = t;
+  $("#dk").textContent = c.kanji;
+  $("#dc").innerHTML = `<div>HEX ${c.hex.toUpperCase()} <button class="copy" data-v="${c.hex.toUpperCase()}">Copy</button></div><div>RGB ${r}, ${g}, ${b} <button class="copy" data-v="rgb(${r}, ${g}, ${b})">Copy</button></div><div style="opacity:.75">No. ${String(c.no).padStart(3,"0")} · approximate swatch</div>`;
+  $("#dn").textContent = c.romaji; $("#dm").textContent = c.meaning; $("#do").textContent = c.origin;
+  $("#du").innerHTML = c.uses.map(u=>`<span class="tag" data-u="${u}">${USES[u]}</span>`).join("");
+  $("#dconf").innerHTML = c.conf==="E" ? `<span class="badge E">Documented</span>` : `<span class="badge T">Traditional account</span> <span class="src">— the story about the name is widely told but not firmly documented.</span>`;
+  $("#ds").textContent = D.sources[c.src];
+  history.replaceState(null,"","#"+slug(c));
+  if(!$("#dlg").open) $("#dlg").showModal();
+}
+$("#dc").onclick = e => {const b=e.target.closest(".copy"); if(!b) return; navigator.clipboard?.writeText(b.dataset.v).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)})};
+$("#du").onclick = e => {const t=e.target.closest(".tag"); if(!t) return; state.use=t.dataset.u; state.fam=null; $("#dlg").close(); render(); $("#grid").scrollIntoView()};
+$("#prev").onclick = () => open(cur-1); $("#next").onclick = () => open(cur+1);
+$("#x").onclick = () => $("#dlg").close();
+$("#dlg").addEventListener("close", () => history.replaceState(null,"",location.pathname));
+$("#dlg").addEventListener("click", e => {if(e.target===$("#dlg")) $("#dlg").close()});
+document.addEventListener("keydown", e => {if(!$("#dlg").open) return; if(e.key==="ArrowRight") open(cur+1); if(e.key==="ArrowLeft") open(cur-1)});
+$("#rand").onclick = () => {state.q="";state.fam=null;state.use=null;$("#q").value="";render();open(Math.floor(Math.random()*shown.length))};
+
+render();
+if(location.hash){const i = shown.findIndex(c=>slug(c)===location.hash.slice(1)); if(i>=0) open(i)}
+</script>
+</body>
+</html>
