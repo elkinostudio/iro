@@ -636,4 +636,4 @@ USES = {
 }
 
 # mono Japan film on Japanese colors (YouTube URL). Leave empty to hide the links.
-FILM_URL = ""
+FILM_URL = "https://youtu.be/VUUzvV__Pck"
