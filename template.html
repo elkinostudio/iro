@@ -105,7 +105,7 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
 /* kasane */
 .ks>div,.ph>div{min-width:0}
 .ks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
-.robe{width:100%;max-width:440px;aspect-ratio:1/1;display:block;margin:0 auto}
+.robe{width:100%;max-width:440px;aspect-ratio:400/440;border:1px solid var(--line);border-radius:4px;display:block;margin:0 auto}
 .presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:18px}
 .preset{border:1px solid var(--line);background:#fffdf8;border-radius:4px;padding:8px;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .preset[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -117,9 +117,14 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
 .layer label{width:70px;font-size:12px;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
 .layer select{flex:1;min-width:0;width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;color:var(--ink)}
 .layer i{width:26px;height:26px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.seen{display:flex;gap:8px;margin:12px auto 0;max-width:440px}
-.seen div{flex:1;font-size:11px;color:var(--ink2);text-align:center}
-.seen i{display:block;height:40px;border-radius:3px;margin-bottom:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.seen{margin:12px auto 0;max-width:440px;display:grid;gap:6px}
+.srow{display:flex;align-items:center;gap:10px;font-size:13px}
+.srow i{width:34px;height:34px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.srow .sl{flex:1;line-height:1.25}.srow .sl span{color:var(--ink2);font-size:12px}
+.hexc{display:inline-flex;align-items:center;gap:6px;font:12px ui-monospace,Menlo,monospace;color:var(--ink2);white-space:nowrap}
+.cp{font:11px var(--sans);border:1px solid var(--line);border-radius:999px;padding:2px 8px;cursor:pointer;background:#fffdf8;color:var(--ink)}
+.cp:hover{border-color:var(--ink2)}
+.card .hexc{margin-top:2px}
 .kdesc{margin:14px 0 4px;font-family:var(--serif);font-size:26px}
 /* quiz */
 .qwrap{max-width:720px}
@@ -200,10 +205,10 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
 
   <section class="panel" id="p-kasane">
     <h2>Kasane — layering colors</h2>
-    <p class="intro">At the Heian court, robes were lined and layered so that colors showed at the collar, sleeves and hem. These combinations, called kasane no irome, followed the seasons. Pick a classic, or layer your own.</p>
+    <p class="intro">At the Heian court, robes were lined and layered so that colors showed at the collar, sleeves and hem. These combinations, called kasane no irome, followed the seasons. Pick a classic, or layer your own. Where the layers overlap, you see the color that thin silk would show.</p>
     <div class="ks">
       <div>
-        <svg class="robe" id="robe" viewBox="0 0 400 400" role="img" aria-label="Layered robe collar"></svg>
+        <svg class="robe" id="robe" viewBox="0 0 400 440" role="img" aria-label="Overlapping layers of silk"></svg>
         <div class="seen" id="kseen"></div>
         <div class="kdesc" id="kname"></div>
         <p id="knote" style="color:var(--ink2);margin:0"></p>
@@ -309,13 +314,14 @@ function render(){
   document.querySelectorAll("#use .chip").forEach(b=>b.setAttribute("aria-pressed", b.dataset.u===state.use));
   shown = C.filter(c => (!state.fam || c.family===state.fam) && (!state.use || c.uses.includes(state.use)) &&
     (!state.q || norm([c.kanji,c.romaji,c.meaning,c.origin,c.uses.map(u=>USES[u]).join(" ")].join(" ")).includes(state.q)));
-  $("#grid").innerHTML = shown.map((c,i)=>`<button class="card" data-i="${i}" aria-label="${c.romaji}, ${c.meaning}">
+  $("#grid").innerHTML = shown.map((c,i)=>`<div class="card" role="button" tabindex="0" data-i="${i}" aria-label="${c.romaji}, ${c.meaning}">
     <div class="sw" style="background:${c.hex};color:${ink(c.hex)}"><b>${c.kanji}</b><span class="no">${String(c.no).padStart(3,"0")}</span></div>
-    <div class="nm">${c.romaji}</div><div class="mn">${c.meaning}</div></button>`).join("");
+    <div class="nm">${c.romaji}</div><div class="mn">${c.meaning}</div>${cpH(c.hex)}</div>`).join("");
   $("#empty").hidden = shown.length>0;
   $("#count").textContent = `${shown.length} of ${C.length} colors`;
 }
 $("#grid").onclick = e => {const b=e.target.closest(".card"); if(b) open(+b.dataset.i)};
+$("#grid").onkeydown = e => {const b=e.target.closest(".card"); if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(+b.dataset.i)}};
 
 function open(i){
   if(!shown.length) return;
@@ -340,6 +346,12 @@ document.addEventListener("keydown", e => {if(!$("#dlg").open) return; if(e.key=
 $("#rand").onclick = () => {state.q="";state.fam=null;state.use=null;$("#q").value="";render();open(Math.floor(Math.random()*shown.length))};
 
 /* ───────── shared helpers ───────── */
+function cpH(hex){const H=hex.toUpperCase();return `<span class="hexc">${H}<span class="cp" role="button" tabindex="0" data-v="${H}" aria-label="Copy ${H}">Copy</span></span>`}
+function doCopy(el){const v=el.dataset.v;const done=()=>{el.textContent="Copied";setTimeout(()=>el.textContent="Copy",1200)};
+  if(navigator.clipboard) navigator.clipboard.writeText(v).then(done,()=>{fallbackCopy(v);done()}); else {fallbackCopy(v);done()}}
+function fallbackCopy(v){const ta=document.createElement("textarea");ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove()}
+document.addEventListener("click",e=>{const c=e.target.closest(".cp");if(c){e.stopPropagation();e.preventDefault();doCopy(c)}},true);
+document.addEventListener("keydown",e=>{const c=e.target.closest?.(".cp");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();doCopy(c)}},true);
 const byK = Object.fromEntries(C.map(c=>[c.kanji,c]));
 function toLab([r,g,b]){
   const f=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
@@ -355,7 +367,7 @@ const closeness=d=>d<6?"Very close":d<12?"Close":d<20?"Nearest name":"Distant �
 const hex2=p=>"#"+p.map(v=>v.toString(16).padStart(2,"0")).join("");
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function openColor(c){state.q="";state.fam=null;state.use=null;$("#q").value="";render();open(shown.indexOf(c))}
-function resultBtn(c,extra){return `<button class="result" data-k="${c.kanji}"><span class="s" style="background:${c.hex}"></span><span><span class="n">${c.romaji}<span class="k">${c.kanji}</span></span><br><span class="d">${c.meaning}${extra?" · "+extra:""}</span></span></button>`}
+function resultBtn(c,extra){return `<div class="result" role="button" tabindex="0" data-k="${c.kanji}"><span class="s" style="background:${c.hex}"></span><span style="flex:1"><span class="n">${c.romaji}<span class="k">${c.kanji}</span></span><br><span class="d">${c.meaning}${extra?" · "+extra:""}</span></span>${cpH(c.hex)}</div>`}
 document.addEventListener("click",e=>{const r=e.target.closest(".result,[data-open]");if(r) openColor(byK[r.dataset.k||r.dataset.open])});
 
 /* ───────── tabs ───────── */
@@ -397,7 +409,7 @@ cv.addEventListener("click",e=>{
 });
 function showMatches(px){
   const h=hex2(px);
-  $("#picked").hidden=false;$("#pickdot").style.background=h;$("#picktxt").textContent=`You picked ${h.toUpperCase()}`;
+  $("#picked").hidden=false;$("#pickdot").style.background=h;$("#picktxt").innerHTML=`You picked ${cpH(h)}`;
   $("#matches").innerHTML=nearest(px,3).map(m=>resultBtn(m.c,closeness(m.d))).join("");
 }
 function palette(){
@@ -417,7 +429,7 @@ function palette(){
   $("#pal").innerHTML=out.map(({m,n})=>`<button data-open="${m.kanji}" title="${m.romaji} ${m.kanji}" style="background:${m.hex};flex:${n}"></button>`).join("");
   $("#palwrap").hidden=false;
   $("#palnames")?.remove();
-  $("#palwrap").insertAdjacentHTML("beforeend",`<div id="palnames" class="note">${out.map(o=>`<a href="#" data-open="${o.m.kanji}" onclick="return false">${o.m.romaji} ${o.m.kanji}</a>`).join(" · ")}</div>`);
+  $("#palwrap").insertAdjacentHTML("beforeend",`<div id="palnames" class="note">${out.map(o=>`<div class="srow" style="margin:6px 0"><i style="background:${o.m.hex}"></i><span class="sl"><a href="#" data-open="${o.m.kanji}" onclick="return false">${o.m.romaji} ${o.m.kanji}</a></span>${cpH(o.m.hex)}</div>`).join("")}</div>`);
 }
 
 /* ───────── kasane ───────── */
@@ -438,22 +450,29 @@ function drawKasane(){
   $("#sheerv").textContent=t===0?"Opaque":t<.3?"Heavy silk":t<.5?"Thin silk":"Sheer silk";
   // what you see: each layer tinted by everything beneath it (innermost stays pure)
   const cols=raw.slice(); for(let i=n-2;i>=0;i--) cols[i]=mixHex(raw[i],cols[i+1],t);
-  let svg=`<rect width="400" height="400" fill="#efe9dc"/>`;
-  // collar: innermost first; each outer layer has a wider, deeper V
+  // overlapping squares: inner (lining) bottom-left, outer top-right
+  const d=n===2?110:Math.min(70,220/(n-1)), S=320-(n-1)*d;
+  const X=k=>40+(n-1-k)*d, Y=k=>60+k*d;
+  const stack=(i,j)=>{let c=raw[j];for(let m=j-1;m>=i;m--) c=mixHex(raw[m],c,t);return c};
+  let svg=`<rect width="400" height="440" fill="#fbf9f4"/>`;
   for(let i=n-1;i>=0;i--){
-    const half=34+(n-1-i)*24*(4/Math.max(4,n)) , depth=150+(n-1-i)*30*(4/Math.max(4,n));
-    svg+= i===n-1
-      ? `<path d="M0 400 L0 70 L${200-half-30} 40 L200 ${depth-40} L${200+half+30} 40 L400 70 L400 400Z" fill="${cols[i]}" stroke="rgba(0,0,0,.18)"/>`
-      : `<path d="M0 400 L0 70 L${200-half-30} 40 L200 ${depth} L${200+half+30} 40 L400 70 L400 400Z" fill="${cols[i]}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
+    svg+=`<rect x="${X(i)}" y="${Y(i)}" width="${S}" height="${S}" fill="${raw[i]}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`;
+    for(let j=i+1;j<n;j++){
+      const w=X(j)+S-X(i), h=Y(i)+S-Y(j);
+      if(w>0&&h>0) svg+=`<rect x="${X(i)}" y="${Y(j)}" width="${w}" height="${h}" fill="${stack(i,j)}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`;
+    }
   }
-  // sleeve hems, bottom: outer layer shortest
-  for(let i=n-1;i>=0;i--){
-    const off=(n-1-i)*9;
-    svg+=`<rect x="10" y="${300+off}" width="120" height="${100-off}" fill="${cols[i]}" stroke="rgba(0,0,0,.18)"/>`;
-    svg+=`<rect x="${270}" y="${300+off}" width="120" height="${100-off}" fill="${cols[i]}" stroke="rgba(0,0,0,.18)"/>`;
-  }
+  const lab=(k,txt,below)=>`<text x="${X(k)+4}" y="${below?Y(k)+S+24:Y(k)-10}" font-family="Shippori Mincho,serif" font-size="17" fill="#1f1c1a">${txt}</text>`;
+  if(n===2){svg+=lab(0,"表 Outer",false)+lab(1,"裏 Lining",true);
+    const ox=X(0)+(X(1)+S-X(0))/2, oy=Y(1)+(Y(0)+S-Y(1))/2;
+    svg+=`<text x="${ox}" y="${oy+5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="${ink(stack(0,1))}" opacity=".8">overlap</text>`}
+  else for(let k=0;k<n;k++) svg+=`<text x="${X(k)+S-10}" y="${Y(k)+S-10}" text-anchor="end" font-family="Inter,sans-serif" font-size="14" fill="${ink(raw[k])}">${k+1}</text>`;
   $("#robe").innerHTML=svg;
-  $("#kseen").innerHTML=`<div><i style="background:${raw[0]}"></i>Outer fabric</div><div><i style="background:${raw[n-1]}"></i>${n===2?"Lining":"Innermost"}</div><div><i style="background:${cols[0]}"></i><b style="color:var(--ink)">As seen</b></div>`;
+  const row=(hex,label,name)=>`<div class="srow"><i style="background:${hex}"></i><span class="sl"><b>${label}</b>${name?`<br><span>${name}</span>`:""}</span>${cpH(hex)}</div>`;
+  const nm=k=>`${byK[k].romaji} ${byK[k].kanji}`;
+  $("#kseen").innerHTML = n===2
+    ? row(raw[0],"Outer 表",nm(kLayers[0]))+row(raw[1],"Lining 裏",nm(kLayers[1]))+row(stack(0,1),"Where they overlap","How the outer looks with the lining beneath")
+    : kLayers.map((k,i)=>row(raw[i],`${i+1}. ${i===0?"Outer":i===n-1?"Innermost":"Layer "+(i+1)}`,nm(k))).join("")+row(stack(0,n-1),"All layers overlapping","Seen through every layer");
   document.querySelectorAll(".preset").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===kPreset));
   const names=["Outer","Lining","Layer 3","Layer 4","Layer 5","Layer 6"];
   $("#layers").innerHTML=kLayers.map((k,i)=>`<div class="layer"><label>${n===2?names[i]:(i===0?"Outer":"Layer "+(i+1))}</label><i style="background:${byK[k].hex}"></i><select data-i="${i}">${opts}</select></div>`).join("");
@@ -504,7 +523,7 @@ $("#qcard").onclick=e=>{
   const {c,opts}=Q.items[Q.i], pick=opts[+b.dataset.j], ok=pick===c;
   if(ok) Q.score++;
   document.querySelectorAll(".qopt").forEach(x=>{if(opts[+x.dataset.j]===c) x.classList.add("ok"); else if(x===b) x.classList.add("ng")});
-  $("#qfb").innerHTML=`${ok?"Correct.":"Not quite."} <a href="#" data-open="${c.kanji}" onclick="return false">${c.romaji} ${c.kanji}</a> — ${c.meaning}. <button class="btn" id="qnext" style="margin-left:8px;padding:7px 14px">${Q.i<9?"Next →":"See result"}</button>`;
+  $("#qfb").innerHTML=`${ok?"Correct.":"Not quite."} <a href="#" data-open="${c.kanji}" onclick="return false">${c.romaji} ${c.kanji}</a> — ${c.meaning}. ${cpH(c.hex)} <button class="btn" id="qnext" style="margin-left:8px;padding:7px 14px">${Q.i<9?"Next →":"See result"}</button>`;
 };
 function endQ(){
   const t=TITLES.find(([n])=>Q.score>=n)[1];
