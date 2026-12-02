@@ -7,6 +7,18 @@
 <meta name="description" content="__COUNT__ traditional Japanese colors: their kanji names, meanings, dyes and pigments, and the stories behind them.">
 <meta property="og:title" content="IRO — The Traditional Colors of Japan">
 <meta property="og:description" content="__COUNT__ traditional Japanese colors and the stories behind their names.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elkinostudio.github.io/iro/">
+<meta property="og:image" content="https://elkinostudio.github.io/iro/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#b7282e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="IRO">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -91,6 +103,20 @@ footer .brand{font-family:var(--serif);font-size:22px;color:var(--ink);letter-sp
 .links svg{flex:none}
 @media(max-width:520px){.top .hide-m{display:none}}
 @media(max-width:420px){.tbtn{padding:0 11px}.top .hide-s{display:none}}
+/* share & save */
+.menu{position:fixed;z-index:50;min-width:250px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:6px}
+.menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;cursor:pointer;font:inherit;color:var(--ink)}
+.menu button:hover{background:var(--paper2)}
+.menu b{display:block;font-weight:500;font-size:14px}.menu span{font-size:12px;color:var(--ink2)}
+.acts2{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.acts2 .tbtn{font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;z-index:60}
+#mdl{max-width:520px}
+#mdl .mb{padding:26px 26px 22px}
+#mdl h3{font:400 28px var(--serif);margin:0 0 10px}
+#mdl img{width:100%;border-radius:6px;box-shadow:0 0 0 1px var(--line);display:block;margin:6px 0 12px}
+#mdl ol{padding-left:20px;margin:6px 0 10px}#mdl li{margin:6px 0}
+#mdl .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 /* tabs */
 .tabs{max-width:1200px;margin:22px auto 0;padding:0 24px;display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
 .tab{font:17px var(--serif);background:none;border:none;border-bottom:2px solid transparent;padding:10px 16px 9px;cursor:pointer;color:var(--ink2);white-space:nowrap}
@@ -178,6 +204,7 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
   <div class="seal" aria-hidden="true">色</div><div class="brand"><b>IRO</b><a class="by" href="https://www.youtube.com/@mono_Japan" target="_blank" rel="noopener">by mono Japan</a></div>
   <div class="acts">
     <a class="tbtn film-link" href="" target="_blank" rel="noopener" aria-label="Watch the mono Japan film on Japanese colors" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="#b7282e" d="M10 9v6l5-3z"/></svg><span class="hide-m">Watch the film</span></a>
+    <button class="tbtn" id="hshare" aria-haspopup="menu" aria-label="Share IRO"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="hide-s">Share</span></button>
     <a class="tbtn" href="https://ko-fi.com/monojapan" target="_blank" rel="noopener" aria-label="Support mono Japan on Ko-fi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V7z"/><path fill="#ff5e5b" d="M10 9.2c.9-1.2 2.9-.6 2.6 1-.2 1.1-1.6 2-2.6 2.6-1-.6-2.4-1.5-2.6-2.6-.3-1.6 1.7-2.2 2.6-1z"/></svg><span class="hide-s">Support</span></a>
     <a class="tbtn" href="https://www.youtube.com/@mono_Japan" target="_blank" rel="noopener" aria-label="mono Japan on YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#e62117" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span class="hide-m">YouTube</span></a>
   </div>
@@ -234,6 +261,7 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
       <div>
         <svg class="robe" id="robe" viewBox="0 0 400 440" role="img" aria-label="Overlapping layers of silk"></svg>
         <div class="seen" id="kseen"></div>
+        <div class="acts2" style="justify-content:center"><button class="tbtn" id="ksave"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Save as image</button><button class="tbtn" id="kshare" aria-haspopup="menu"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share this kasane</button></div>
         <div class="kdesc" id="kname"></div>
         <p id="knote" style="color:var(--ink2);margin:0"></p>
       </div>
@@ -296,6 +324,7 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
   <div>A project by elkino studio · Also from mono Japan: <a href="https://elkinostudio.github.io/kamon-maker/" target="_blank" rel="noopener">Kamon Maker</a> · Corrections welcome</div>
 </footer>
 
+<dialog id="mdl" aria-label="Save or share"><div class="mb" id="mdlb"></div></dialog>
 <dialog id="dlg" aria-label="Color details"><div class="dl">
   <div class="big" id="big"><div class="k" id="dk"></div><div class="codes" id="dc"></div></div>
   <div class="txt">
@@ -303,6 +332,7 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
     <h2 id="dn"></h2>
     <div class="mean" id="dm"></div>
     <p id="do"></p>
+    <div class="acts2"><button class="tbtn" id="csave"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>Save as image</button><button class="tbtn" id="cshare" aria-haspopup="menu"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share this color</button></div>
     <div class="lbl">Where it was used</div>
     <div class="tags" id="du"></div>
     <div class="lbl">Reliability</div>
@@ -551,7 +581,8 @@ $("#qcard").onclick=e=>{
   const nx=e.target.closest("#qnext");
   if(nx){Q.i++; Q.i<10?askQ():endQ(); return}
   if(e.target.closest("#qagain")) return startQuiz(Q.mode);
-  if(e.target.closest("#qshare")) return shareQ();
+  if(e.target.closest("#qshare")) return shareMenu(e.target.closest("#qshare"),"quiz");
+  if(e.target.closest("#qsave")) return saveImage("quiz");
   const b=e.target.closest(".qopt"); if(!b||Q.locked) return; Q.locked=true;
   const {c,opts}=Q.items[Q.i], pick=opts[+b.dataset.j], ok=pick===c;
   if(ok) Q.score++;
@@ -562,19 +593,130 @@ function endQ(){
   const t=TITLES.find(([n])=>Q.score>=n)[1];
   Q.items.length&&($("#qcard").innerHTML=`<div class="qprog">Your result</div><div class="qscore">${Q.score}<span style="font-size:28px;color:var(--ink2)"> / 10</span></div><div class="qclue">${t}</div>
   <div class="pal">${Q.items.map(it=>`<button data-open="${it.c.kanji}" title="${it.c.romaji}" style="background:${it.c.hex}"></button>`).join("")}</div>
-  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="qshare">Share my score</button><button class="btn ghost" id="qagain">Play again</button></div><div class="qfb" id="qfb"></div><div class="links"><a class="film-link" href="" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#e62117" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span>Watch our film on Japanese colors</span></a><a href="https://ko-fi.com/monojapan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V7z"/><path fill="#ff5e5b" d="M10 9.2c.9-1.2 2.9-.6 2.6 1-.2 1.1-1.6 2-2.6 2.6-1-.6-2.4-1.5-2.6-2.6-.3-1.6 1.7-2.2 2.6-1z"/></svg><span>Support mono Japan on Ko-fi</span></a><a href="https://elkinostudio.github.io/kamon-maker/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#c63e2b"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-family="Shippori Mincho,serif" fill="#fff7ea">紋</text></svg><span>Kamon Maker — design your own family crest</span></a></div>`); setFilm();
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" id="qshare" aria-haspopup="menu">Share my score</button><button class="btn ghost" id="qsave">Save result card</button><button class="btn ghost" id="qagain">Play again</button></div><div class="qfb" id="qfb"></div><div class="links"><a class="film-link" href="" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#e62117" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.8 15.1V8.9l5.4 3.1z"/></svg><span>Watch our film on Japanese colors</span></a><a href="https://ko-fi.com/monojapan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V6zm14 1h1.5a3 3 0 0 1 0 6H17v-2h1.5a1 1 0 0 0 0-2H17V7z"/><path fill="#ff5e5b" d="M10 9.2c.9-1.2 2.9-.6 2.6 1-.2 1.1-1.6 2-2.6 2.6-1-.6-2.4-1.5-2.6-2.6-.3-1.6 1.7-2.2 2.6-1z"/></svg><span>Support mono Japan on Ko-fi</span></a><a href="https://elkinostudio.github.io/kamon-maker/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#c63e2b"/><text x="12" y="16.5" text-anchor="middle" font-size="13" font-family="Shippori Mincho,serif" fill="#fff7ea">紋</text></svg><span>Kamon Maker — design your own family crest</span></a></div>`); setFilm();
 }
-function shareQ(){
-  const t=`I scored ${Q.score}/10 on the IRO quiz — "${TITLES.find(([n])=>Q.score>=n)[1]}". How well do you know Japan's traditional colors?`;
-  const url=location.origin+location.pathname+"#quiz";
-  if(navigator.share) navigator.share({title:"IRO quiz",text:t,url}).catch(()=>{});
-  else navigator.clipboard?.writeText(t+" "+url).then(()=>$("#qfb").textContent="Copied to clipboard.");
+
+/* ───────── share, save & install ───────── */
+const BASE=(()=>{try{return location.origin.startsWith("http")?location.origin+location.pathname:"https://elkinostudio.github.io/iro/"}catch(e){return "https://elkinostudio.github.io/iro/"}})();
+let INSTALL=null; try{addEventListener("beforeinstallprompt",e=>{e.preventDefault();INSTALL=e})}catch(e){}
+const STANDALONE=(()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}})();
+const IOS=(()=>{try{return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}catch(e){return false}})();
+try{if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname)) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}
+
+function toast(t){document.querySelector(".toast")?.remove();const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+const curColor=()=>$("#dlg").open&&cur>=0?shown[cur]:null;
+function kasaneHash(){const v=+$("#sheer").value;return "kasane="+kLayers.map(k=>slug(byK[k])).join(",")+(v!==40?"&s="+v:"")}
+function shareInfo(ctx){
+  if(ctx==="color"){const c=curColor();return {url:BASE+"#"+slug(c),text:`${c.kanji} ${c.romaji} — “${c.meaning}”. One of Japan's traditional colors:`}}
+  if(ctx==="kasane"){const nm=kPreset>=0?`${K[kPreset].kanji} ${K[kPreset].romaji}`:"my own kasane";return {url:BASE+"#"+kasaneHash(),text:`Layering silk the Heian way — ${nm} (${kLayers.map(k=>byK[k].kanji).join(" × ")}).`}}
+  if(ctx==="quiz"){const t=TITLES.find(([n])=>Q.score>=n)[1];return {url:BASE+"#quiz",text:`I scored ${Q.score}/10 on the IRO quiz — “${t}”. How well do you know Japan's traditional colors?`}}
+  return {url:BASE,text:"IRO — the traditional colors of Japan: names, dyes, pigments and the stories behind them."}
 }
+async function copyLink(u){try{await navigator.clipboard.writeText(u);toast("Link copied")}catch(e){fallbackCopy(u);toast("Link copied")}}
+function closeMenu(){document.querySelector(".menu")?.remove()}
+function shareMenu(anchor,ctx){
+  closeMenu(); const {url,text}=shareInfo(ctx); const m=document.createElement("div"); m.className="menu"; m.setAttribute("role","menu");
+  const items=[["copy","Copy link","Anyone who opens it sees this"],["x","Post on X","Share with a link"]];
+  if(navigator.share) items.push(["more","More…","Instagram, LINE, Messages and others"]);
+  if(ctx==="site"&&!STANDALONE) items.push(["install","Add to Home Screen","Use IRO like an app"]);
+  m.innerHTML=items.map(([k,b,sp])=>`<button role="menuitem" data-k="${k}"><b>${b}</b><span>${sp}</span></button>`).join("");
+  (anchor.closest("dialog")||document.body).appendChild(m);
+  const r=anchor.getBoundingClientRect(), w=260; let left=Math.min(Math.max(8,r.right-w),innerWidth-w-8), top=r.bottom+6;
+  if(top+m.offsetHeight>innerHeight-8) top=Math.max(8,r.top-m.offsetHeight-6);
+  m.style.left=left+"px"; m.style.top=top+"px";
+  m.onclick=async e=>{const b=e.target.closest("button");if(!b) return;closeMenu();const k=b.dataset.k;
+    if(k==="copy") copyLink(url);
+    if(k==="x") window.open("https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent(url),"_blank","noopener");
+    if(k==="more"){try{await navigator.share({title:"IRO",text,url})}catch(err){if(err?.name!=="AbortError") copyLink(url)}}
+    if(k==="install") install();
+  };
+}
+document.addEventListener("click",e=>{if(!e.target.closest(".menu")&&!e.target.closest("[aria-haspopup=menu]")) closeMenu()});
+addEventListener("scroll",closeMenu,{passive:true});
+$("#hshare").onclick=e=>shareMenu(e.currentTarget,"site");
+$("#cshare").onclick=e=>shareMenu(e.currentTarget,"color");
+$("#kshare").onclick=e=>shareMenu(e.currentTarget,"kasane");
+$("#csave").onclick=()=>saveImage("color");
+$("#ksave").onclick=()=>saveImage("kasane");
+
+function showModal(html){$("#mdlb").innerHTML=html+`<div class="row"><button class="btn ghost" id="mdlx">Close</button></div>`;setFilm();if(!$("#mdl").open)$("#mdl").showModal()}
+$("#mdl").addEventListener("click",e=>{if(e.target.id==="mdlx"||e.target===$("#mdl")) $("#mdl").close()});
+function install(){
+  if(INSTALL){INSTALL.prompt();INSTALL.userChoice.finally(()=>INSTALL=null);return}
+  showModal(`<h3>Add to Home Screen</h3><ol>${IOS?`<li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button <span aria-hidden="true">(□↑)</span>. If you don't see it, tap the menu <span aria-hidden="true">(⋯)</span> first.</li><li>Scroll down and choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li>`:`<li>Open your browser menu <span aria-hidden="true">(⋮)</span>.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li>`}</ol><p class="note">IRO then opens full-screen from its own icon and keeps working offline.</p>`);
+}
+
+/* image cards */
+async function fontsReady(){try{await Promise.all(['400 160px "Shippori Mincho"','500 96px "Cormorant Garamond"','italic 400 48px "Cormorant Garamond"','400 30px Inter'].map(f=>document.fonts.load(f,"色IRO藍")))}catch(e){}}
+function fitFont(ctx,txt,base,family,maxW){let sz=base;do{ctx.font=`${family.replace("{s}",sz)}`;sz-=4}while(ctx.measureText(txt).width>maxW&&sz>20);}
+function footer(ctx,W,H){ctx.fillStyle="#5d5750";ctx.font='400 28px Inter, sans-serif';ctx.textAlign="left";ctx.fillText("IRO — The Traditional Colors of Japan",60,H-70);
+  ctx.textAlign="right";ctx.fillText("by mono Japan",W-60,H-70);ctx.fillStyle="#8a8278";ctx.font='400 24px Inter, sans-serif';ctx.textAlign="left";ctx.fillText("elkinostudio.github.io/iro",60,H-34);ctx.textAlign="left"}
+function colorCard(c){
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  x.fillStyle="#f3efe6";x.fillRect(0,0,W,H);x.fillStyle=c.hex;x.fillRect(60,60,W-120,820);
+  x.fillStyle=ink(c.hex);x.font='400 150px "Shippori Mincho", serif';x.textAlign="center";
+  [...c.kanji].forEach((ch,i)=>x.fillText(ch,W-160,240+i*165));
+  x.textAlign="left";x.font='400 30px Inter, sans-serif';x.globalAlpha=.8;x.fillText("No. "+String(c.no).padStart(3,"0"),100,840);x.globalAlpha=1;
+  x.fillStyle="#1f1c1a";fitFont(x,c.romaji,96,'500 {s}px "Cormorant Garamond", serif',W-120);x.fillText(c.romaji,60,1000);
+  x.fillStyle="#5d5750";x.font='italic 400 50px "Cormorant Garamond", serif';x.fillText(c.meaning,60,1065);
+  const [r,g,b]=rgb(c.hex);x.fillStyle="#1f1c1a";x.font='500 32px ui-monospace, Menlo, monospace';x.fillText(`${c.hex.toUpperCase()}   RGB ${r}, ${g}, ${b}`,60,1135);
+  footer(x,W,H);return cv;
+}
+function kasaneCard(){
+  const n=kLayers.length,rows=n===2?3:n+1,W=1080,H=1350+Math.max(0,rows-3)*72,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  const raw=kLayers.map(k=>byK[k].hex),t=+$("#sheer").value/100,stack=(i,j)=>{let c=raw[j];for(let m=j-1;m>=i;m--) c=mixHex(raw[m],c,t);return c};
+  x.fillStyle="#f3efe6";x.fillRect(0,0,W,H);
+  const title=kPreset>=0?`${K[kPreset].romaji}`:"Your own kasane",jp=kPreset>=0?K[kPreset].kanji:"襲";
+  x.fillStyle="#1f1c1a";x.font='500 64px "Cormorant Garamond", serif';x.fillText(title,60,110);
+  const tw=x.measureText(title).width;x.font='400 48px "Shippori Mincho", serif';x.fillText(jp,60+tw+20,108);
+  x.fillStyle="#5d5750";x.font='italic 400 36px "Cormorant Garamond", serif';x.fillText(kPreset>=0?`Kasane no irome · ${K[kPreset].season}`:"Kasane no irome · layered silk",60,160);
+  // squares
+  const sc=2.2,ox=(1080-320*2.2)/2,oy=200,d=n===2?110:Math.min(70,220/(n-1)),S=320-(n-1)*d,X=k=>ox+(40+(n-1-k)*d-40)*sc,Y=k=>oy+(k*d)*sc;
+  x.lineWidth=2;x.strokeStyle="rgba(0,0,0,.35)";
+  for(let i=n-1;i>=0;i--){x.fillStyle=raw[i];x.fillRect(X(i),Y(i),S*sc,S*sc);x.strokeRect(X(i),Y(i),S*sc,S*sc);
+    for(let j=i+1;j<n;j++){const w=X(j)+S*sc-X(i),h=Y(i)+S*sc-Y(j);if(w>0&&h>0){x.fillStyle=stack(i,j);x.fillRect(X(i),Y(j),w,h);x.strokeRect(X(i),Y(j),w,h)}}}
+  // rows
+  let y=oy+(320+(n-1)*0)*sc-((n-1)*d)*0+40; y=Math.max(y, oy+ (S+(n-1)*d)*sc + 60);
+  const row=(hex,label,name)=>{x.fillStyle=hex;x.fillRect(60,y-40,52,52);x.strokeStyle="rgba(0,0,0,.15)";x.strokeRect(60,y-40,52,52);
+    x.fillStyle="#1f1c1a";x.font='500 30px Inter, sans-serif';x.fillText(label,132,y-12);x.fillStyle="#5d5750";x.font='400 24px Inter, sans-serif';x.fillText(name,132,y+16);
+    x.fillStyle="#1f1c1a";x.font='500 28px ui-monospace, Menlo, monospace';x.textAlign="right";x.fillText(hex.toUpperCase(),W-60,y);x.textAlign="left";y+=72};
+  const nm=k=>`${byK[k].romaji} ${byK[k].kanji}`;
+  if(n===2){row(raw[0],"Outer 表",nm(kLayers[0]));row(raw[1],"Lining 裏",nm(kLayers[1]));row(stack(0,1),"Where they overlap","Thin silk lets the lining glow through")}
+  else{kLayers.forEach((k,i)=>row(raw[i],`${i+1}. ${i===0?"Outer":i===n-1?"Innermost":"Layer "+(i+1)}`,nm(k)));row(stack(0,n-1),"All layers overlapping","Seen through every layer")}
+  footer(x,W,H);return cv;
+}
+function quizCard(){
+  const W=1080,H=1080,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  x.fillStyle="#f3efe6";x.fillRect(0,0,W,H);
+  const w=(W-120)/10;Q.items.forEach((it,i)=>{x.fillStyle=it.c.hex;x.fillRect(60+i*w,60,w+1,200)});
+  x.fillStyle="#5d5750";x.font='500 30px Inter, sans-serif';x.fillText("THE IRO QUIZ",60,360);
+  x.fillStyle="#1f1c1a";x.font='500 260px "Cormorant Garamond", serif';x.fillText(String(Q.score),60,620);
+  const sw=x.measureText(String(Q.score)).width;x.fillStyle="#5d5750";x.font='400 80px "Cormorant Garamond", serif';x.fillText("/ 10",60+sw+20,620);
+  x.fillStyle="#1f1c1a";fitFont(x,TITLES.find(([n])=>Q.score>=n)[1],64,'italic 400 {s}px "Cormorant Garamond", serif',W-120);x.fillText(TITLES.find(([n])=>Q.score>=n)[1],60,730);
+  x.fillStyle="#5d5750";x.font='400 34px Inter, sans-serif';x.fillText("How well do you know Japan's traditional colors?",60,820);
+  footer(x,W,H);return cv;
+}
+async function saveImage(ctx){
+  await fontsReady();
+  const cv=ctx==="color"?colorCard(curColor()):ctx==="kasane"?kasaneCard():quizCard();
+  const fname=ctx==="color"?`iro-${slug(curColor())}.png`:ctx==="kasane"?`iro-kasane.png`:`iro-quiz-${Q.score}.png`;
+  const blob=await new Promise(r=>cv.toBlob(r,"image/png")); if(!blob){toast("Could not create the image");return}
+  const url=URL.createObjectURL(blob), file=new File([blob],fname,{type:"image/png"});
+  const canShareFile=(()=>{try{return navigator.canShare&&navigator.canShare({files:[file]})}catch(e){return false}})();
+  window.__lastFile=file;
+  showModal(`<h3>Your image is ready</h3><img src="${url}" alt="Image card"><div class="row"><a class="btn" href="${url}" download="${fname}">Download PNG</a>${canShareFile?`<button class="btn ghost" id="mdlshare">Share image…</button>`:""}</div>
+  <p class="note">On a phone, you can also long-press the image to save it to your photos.</p>
+  <p style="margin:16px 0 0;font-size:14px;color:var(--ink2)">IRO is free, made by one person behind <i>mono Japan</i>, a documentary channel on Japanese culture.</p>
+  <div class="links"><a class="film-link" href="" target="_blank" rel="noopener" hidden><span>▶ Watch our film on Japanese colors</span></a><a href="https://ko-fi.com/monojapan" target="_blank" rel="noopener"><span>☕ Support mono Japan on Ko-fi</span></a></div>`);
+}
+$("#mdl").addEventListener("click",async e=>{if(e.target.id==="mdlshare"){try{await navigator.share({files:[window.__lastFile],title:"IRO"})}catch(err){}}});
 
 setFilm();
 render();
 const h0=location.hash.slice(1);
-if(TABS.includes(h0)) setTab(h0,false); else { setTab("colors",false); if(h0){const i=shown.findIndex(c=>slug(c)===h0); if(i>=0) open(i)} }
+if(h0.startsWith("kasane=")){try{const [ls,qs]=decodeURIComponent(h0.slice(7)).split("&s=");const ks=ls.split(",").map(sl=>C.find(c=>slug(c)===sl)).filter(Boolean).map(c=>c.kanji);
+  if(ks.length>=2&&ks.length<=6){kLayers=ks;kPreset=K.findIndex(k=>ks.length===2&&k.outer===ks[0]&&k.inner===ks[1])}if(qs) $("#sheer").value=+qs}catch(e){} setTab("kasane",false)}
+else if(TABS.includes(h0)) setTab(h0,false); else { setTab("colors",false); if(h0){const i=shown.findIndex(c=>slug(c)===h0); if(i>=0) open(i)} }
 </script>
 </body>
 </html>

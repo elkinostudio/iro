@@ -2,7 +2,7 @@
 """Validate data.py and build docs/index.html for GitHub Pages.
 Usage: python3 build.py
 """
-import json, re, sys, pathlib
+import json, re, sys, pathlib, shutil
 from data import COLORS, SOURCES, FAMILIES, USES, KASANE, FILM_URL
 
 ROOT = pathlib.Path(__file__).parent
@@ -53,4 +53,5 @@ tpl = (ROOT / "template.html").read_text(encoding="utf-8")
 out = ROOT / "docs"; out.mkdir(exist_ok=True)
 (out / "index.html").write_text(tpl.replace("/*__DATA__*/null", payload).replace("__COUNT__", str(len(data))).replace("__FILM__", FILM_URL), encoding="utf-8")
 (out / "colors.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
-print("built docs/index.html")
+shutil.copytree(ROOT / "static", out, dirs_exist_ok=True)
+print("built docs/index.html (+ static files)")
