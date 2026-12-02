@@ -117,6 +117,9 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
 .layer label{width:70px;font-size:12px;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
 .layer select{flex:1;min-width:0;width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;color:var(--ink)}
 .layer i{width:26px;height:26px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.seen{display:flex;gap:8px;margin:12px auto 0;max-width:440px}
+.seen div{flex:1;font-size:11px;color:var(--ink2);text-align:center}
+.seen i{display:block;height:40px;border-radius:3px;margin-bottom:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 .kdesc{margin:14px 0 4px;font-family:var(--serif);font-size:26px}
 /* quiz */
 .qwrap{max-width:720px}
@@ -201,6 +204,7 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
     <div class="ks">
       <div>
         <svg class="robe" id="robe" viewBox="0 0 400 400" role="img" aria-label="Layered robe collar"></svg>
+        <div class="seen" id="kseen"></div>
         <div class="kdesc" id="kname"></div>
         <p id="knote" style="color:var(--ink2);margin:0"></p>
       </div>
@@ -212,6 +216,8 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
           <button class="btn ghost" id="rml">− Remove a layer</button>
           <button class="btn ghost" id="rndk">Surprise me</button>
         </div>
+        <div class="layer" style="margin-top:18px"><label>Silk</label><input type="range" id="sheer" min="0" max="70" value="40" style="flex:1" aria-label="How sheer the silk is"><span id="sheerv" style="font-size:12px;color:var(--ink2);width:92px;text-align:right"></span></div>
+        <p class="note" style="margin-top:2px">Thin silk lets the inner layer glow through, so the outer color changes. Slide left for heavy silk, right for sheer summer silk.</p>
         <p class="note">Heian texts disagree on many combinations; these show one commonly cited version. Note that in the Heian period the word ao (青) meant a green, so "blue" layers appear here as green.</p>
       </div>
     </div>
@@ -423,8 +429,15 @@ $("#addl").onclick=()=>{if(kLayers.length<6){kLayers.push(kLayers[kLayers.length
 $("#rml").onclick=()=>{if(kLayers.length>2){kLayers.pop();kPreset=-1;drawKasane()}};
 $("#rndk").onclick=()=>{const n=2+Math.floor(Math.random()*4);kLayers=shuffle(C.filter(c=>c.family!=="black").slice()).slice(0,n).map(c=>c.kanji);kPreset=-1;drawKasane()};
 $("#layers").onchange=e=>{const s=e.target.closest("select");if(!s) return;kLayers[+s.dataset.i]=s.value;kPreset=-1;drawKasane()};
+const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+const unlin=v=>Math.round(255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055));
+function mixHex(a,b,t){const A=rgb(a).map(lin),B=rgb(b).map(lin);return hex2(A.map((v,i)=>Math.min(255,Math.max(0,unlin(v*(1-t)+B[i]*t)))))}
+$("#sheer").oninput=()=>drawKasane();
 function drawKasane(){
-  const n=kLayers.length, cols=kLayers.map(k=>byK[k].hex);
+  const n=kLayers.length, raw=kLayers.map(k=>byK[k].hex), t=+$("#sheer").value/100;
+  $("#sheerv").textContent=t===0?"Opaque":t<.3?"Heavy silk":t<.5?"Thin silk":"Sheer silk";
+  // what you see: each layer tinted by everything beneath it (innermost stays pure)
+  const cols=raw.slice(); for(let i=n-2;i>=0;i--) cols[i]=mixHex(raw[i],cols[i+1],t);
   let svg=`<rect width="400" height="400" fill="#efe9dc"/>`;
   // collar: innermost first; each outer layer has a wider, deeper V
   for(let i=n-1;i>=0;i--){
@@ -440,6 +453,7 @@ function drawKasane(){
     svg+=`<rect x="${270}" y="${300+off}" width="120" height="${100-off}" fill="${cols[i]}" stroke="rgba(0,0,0,.18)"/>`;
   }
   $("#robe").innerHTML=svg;
+  $("#kseen").innerHTML=`<div><i style="background:${raw[0]}"></i>Outer fabric</div><div><i style="background:${raw[n-1]}"></i>${n===2?"Lining":"Innermost"}</div><div><i style="background:${cols[0]}"></i><b style="color:var(--ink)">As seen</b></div>`;
   document.querySelectorAll(".preset").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===kPreset));
   const names=["Outer","Lining","Layer 3","Layer 4","Layer 5","Layer 6"];
   $("#layers").innerHTML=kLayers.map((k,i)=>`<div class="layer"><label>${n===2?names[i]:(i===0?"Outer":"Layer "+(i+1))}</label><i style="background:${byK[k].hex}"></i><select data-i="${i}">${opts}</select></div>`).join("");
