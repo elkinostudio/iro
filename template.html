@@ -317,6 +317,7 @@ body[data-tab=photo] #p-photo,body[data-tab=kasane] #p-kasane,body[data-tab=quiz
 
 <script>
 const D = /*__DATA__*/null;
+function safeReplace(a,b,u){try{history.replaceState(a,b,u)}catch(e){}}
 const FILM_URL = "__FILM__"; // mono Japan film on colors (empty = hidden)
 function setFilm(){document.querySelectorAll(".film-link").forEach(a=>{if(FILM_URL&&!FILM_URL.startsWith("__")){a.href=FILM_URL;a.hidden=false}})}
 const C = D.colors, $ = s => document.querySelector(s);
@@ -366,14 +367,14 @@ function open(i){
   $("#du").innerHTML = c.uses.map(u=>`<span class="tag" data-u="${u}">${USES[u]}</span>`).join("");
   $("#dconf").innerHTML = c.conf==="E" ? `<span class="badge E">Documented</span>` : `<span class="badge T">Traditional account</span> <span class="src">— the story about the name is widely told but not firmly documented.</span>`;
   $("#ds").textContent = D.sources[c.src];
-  history.replaceState(null,"","#"+slug(c));
+  safeReplace(null,"","#"+slug(c));
   if(!$("#dlg").open) $("#dlg").showModal();
 }
 $("#dc").onclick = e => {const b=e.target.closest(".copy"); if(!b) return; navigator.clipboard?.writeText(b.dataset.v).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1200)})};
 $("#du").onclick = e => {const t=e.target.closest(".tag"); if(!t) return; state.use=t.dataset.u; state.fam=null; $("#dlg").close(); render(); $("#grid").scrollIntoView()};
 $("#prev").onclick = () => open(cur-1); $("#next").onclick = () => open(cur+1);
 $("#x").onclick = () => $("#dlg").close();
-$("#dlg").addEventListener("close", () => {const t=document.body.dataset.tab; history.replaceState(null,"",t&&t!=="colors"?"#"+t:location.pathname)});
+$("#dlg").addEventListener("close", () => {const t=document.body.dataset.tab; safeReplace(null,"",t&&t!=="colors"?"#"+t:location.pathname)});
 $("#dlg").addEventListener("click", e => {if(e.target===$("#dlg")) $("#dlg").close()});
 document.addEventListener("keydown", e => {if(!$("#dlg").open) return; if(e.key==="ArrowRight") open(cur+1); if(e.key==="ArrowLeft") open(cur-1)});
 $("#rand").onclick = () => {state.q="";state.fam=null;state.use=null;$("#q").value="";render();open(Math.floor(Math.random()*shown.length))};
@@ -410,7 +411,7 @@ function setTab(t,push=true){
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
   if(t==="kasane") drawKasane();
   if(t==="quiz" && !Q.items.length) startQuiz("name");
-  if(push) history.replaceState(null,"",t==="colors"?location.pathname:"#"+t);
+  if(push) safeReplace(null,"",t==="colors"?location.pathname:"#"+t);
 }
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest(".tab");if(b) setTab(b.dataset.t)};
 
