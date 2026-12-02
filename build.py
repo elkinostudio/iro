@@ -3,7 +3,7 @@
 Usage: python3 build.py
 """
 import json, re, sys, pathlib
-from data import COLORS, SOURCES, FAMILIES, USES
+from data import COLORS, SOURCES, FAMILIES, USES, KASANE
 
 ROOT = pathlib.Path(__file__).parent
 fams = {k for k, _ in FAMILIES}
@@ -21,6 +21,11 @@ for i, col in enumerate(COLORS):
     if col["romaji"].lower() in seen_r: errors.append(f"{tag}: duplicate romaji")
     seen_k.add(col["kanji"]); seen_r.add(col["romaji"].lower())
     if len(col["origin"]) < 30: warns.append(f"{tag}: short origin text")
+
+for k in KASANE:
+    for col in (k[4], k[5]):
+        if col not in seen_k: errors.append(f"kasane {k[0]}: unknown color {col}")
+kasane = [dict(kanji=k[0], romaji=k[1], en=k[2], season=k[3], outer=k[4], inner=k[5], note=k[6]) for k in KASANE]
 
 hexes = {}
 for col in COLORS:
@@ -42,7 +47,7 @@ def lum(h):
 data = sorted(COLORS, key=lambda c: (order[c["family"]], -lum(c["hex"])))
 for n, c in enumerate(data, 1): c["no"] = n
 
-payload = json.dumps({"colors": data, "sources": SOURCES, "families": FAMILIES, "uses": USES},
+payload = json.dumps({"colors": data, "sources": SOURCES, "families": FAMILIES, "uses": USES, "kasane": kasane},
                      ensure_ascii=False, separators=(",", ":"))
 tpl = (ROOT / "template.html").read_text(encoding="utf-8")
 out = ROOT / "docs"; out.mkdir(exist_ok=True)

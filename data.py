@@ -596,6 +596,24 @@ c("黒橡", "Kurotsurubami", "#252321", "black", "Black acorn",
   "T", "ENG"),
 ]
 
+# Kasane no irome: (name kanji, romaji, English, season, outer(表), lining(裏), note)
+# Commonly cited versions. Heian sources disagree, so these are shown as one interpretation.
+# Note: in the Heian period 青 (ao) meant a green; mapped here to 萌黄 / 柳色.
+KASANE = [
+    ("紅梅", "Kōbai", "Red plum", "Spring", "紅梅色", "蘇芳", "Worn in early spring, when plum trees bloom before the cherries."),
+    ("桜", "Sakura", "Cherry blossom", "Spring", "白練", "紅", "A white face over red: pale petals with color glowing through from beneath."),
+    ("柳", "Yanagi", "Willow", "Spring", "白練", "萌黄", "White over green, like willow catkins against new leaves."),
+    ("山吹", "Yamabuki", "Kerria", "Spring", "朽葉色", "山吹色", "Golden yellow for late spring, when kerria flowers line the riverbanks."),
+    ("卯の花", "Unohana", "Deutzia", "Summer", "白練", "萌黄", "White flowers over green leaves, for early summer."),
+    ("菖蒲", "Shōbu", "Sweet flag", "Summer", "萌黄", "紅梅色", "Green leaves with a hint of red, worn around the fifth-month festival."),
+    ("萩", "Hagi", "Bush clover", "Autumn", "蘇芳", "萌黄", "Red-purple flowers over green, one of the seven autumn flowers."),
+    ("女郎花", "Ominaeshi", "Patrinia", "Autumn", "女郎花", "萌黄", "Pale yellow flowers on green stems."),
+    ("紅葉", "Momiji", "Autumn leaves", "Autumn", "緋色", "茜色", "Two reds layered like maple leaves turning."),
+    ("朽葉", "Kuchiba", "Fallen leaves", "Autumn", "朽葉色", "山吹色", "The golden brown of leaves on the ground in late autumn."),
+    ("雪の下", "Yuki no shita", "Under the snow", "Winter", "白練", "紅梅色", "White snow with red plum blossoms showing beneath."),
+    ("松重", "Matsugasane", "Layered pine", "All seasons", "萌黄", "蘇芳", "Evergreen pine, worn for celebrations in any season."),
+]
+
 SOURCES = {
     "ENG": "Engishiki (completed 927), vol. 14, Bureau of Sewing (縫殿寮), 'Supplies for Dyeing' (雑染用度)",
     "YORO": "Yōrō Code, Clothing Statute (衣服令)",
